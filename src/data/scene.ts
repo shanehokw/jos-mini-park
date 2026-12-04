@@ -64,7 +64,7 @@ function person(file: PersonId, position: [number, number], rotationY = 0, name?
     name: name ?? fallback.charAt(0).toUpperCase() + fallback.slice(1),
     model: `/models/${file}.glb`,
     position,
-    height: 1.32,
+    height: 1.85,
     rotationY,
     solid: true,
     radius: 0.4,
