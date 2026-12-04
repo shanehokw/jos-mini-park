@@ -7,7 +7,8 @@ export function TalkPrompt() {
   const dialogue = useGame((s) => s.dialogue);
   const openDialogue = useGame((s) => s.openDialogue);
   const obj = nearby ? objectById(nearby) : undefined;
-  const visible = !!obj && !dialogue;
+  const letterOpen = useGame((s) => s.letterOpen);
+  const visible = !!obj && !dialogue && !letterOpen;
 
   useEffect(() => {
     if (!visible || !obj) return;

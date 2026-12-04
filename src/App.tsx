@@ -4,6 +4,7 @@ import { TalkPrompt } from "./ui/TalkPrompt";
 import { DialogueBox } from "./ui/DialogueBox";
 import { Joystick } from "./ui/Joystick";
 import { isTouch } from "./ui/device";
+import { Letter } from "./ui/Letter";
 
 export function App() {
   return (
@@ -16,6 +17,7 @@ export function App() {
         <TalkPrompt />
         <DialogueBox />
         {isTouch && <Joystick />}
+        <Letter />
       </div>
     </>
   );

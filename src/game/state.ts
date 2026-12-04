@@ -15,6 +15,9 @@ type GameStore = {
   /** id of the talkable object in range, if any */
   nearby: string | null;
   dialogue: ActiveDialogue | null;
+  /** The welcome letter is showing */
+  letterOpen: boolean;
+  closeLetter: () => void;
   setNearby: (id: string | null) => void;
   openDialogue: (objectId: string) => void;
   /** Go to a node, or end the conversation when nodeId is undefined */
@@ -25,6 +28,8 @@ type GameStore = {
 export const useGame = create<GameStore>((set, get) => ({
   nearby: null,
   dialogue: null,
+  letterOpen: true,
+  closeLetter: () => set({ letterOpen: false }),
   setNearby: (id) => {
     if (get().nearby !== id) set({ nearby: id });
   },

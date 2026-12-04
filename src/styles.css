@@ -8,7 +8,7 @@ body,
   margin: 0;
   height: 100%;
   overflow: hidden;
-  background: #bfe6ff;
+  background: #fbe3c4;
   font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
   -webkit-user-select: none;
   user-select: none;
@@ -175,5 +175,60 @@ body,
   .dialogue-box {
     font-size: 17px;
     padding: 24px 20px 20px;
+  }
+}
+
+.letter-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(90 60 30 / 0.35);
+  pointer-events: auto;
+  animation: fade-in 0.4s ease-out;
+}
+
+.letter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-height: 100%;
+  animation: pop-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.letter img {
+  display: block;
+  max-width: min(480px, 100%);
+  max-height: calc(100dvh - 110px);
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgb(60 30 10 / 0.35);
+}
+
+.letter-close {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background: #f0a050;
+  color: white;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #c07a30;
+  cursor: pointer;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(12px);
   }
 }

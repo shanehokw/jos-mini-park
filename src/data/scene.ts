@@ -5,6 +5,7 @@
 
 import type { ModelPath } from "./types";
 import type { DialogueId } from "./dialogue";
+import type { PersonId } from "./dialogue/farewells";
 
 export type SceneObject = {
   /** Unique name for this object */
@@ -33,7 +34,13 @@ export const world = {
   /** Width and depth of the walkable park, in metres */
   size: 48,
   groundColor: "#8fd16a",
-  skyColor: "#bfe6ff",
+  skyColor: "#fbe3c4",
+  /** Light colours and brightness */
+  sunColor: "#ffcf8f",
+  sunIntensity: 2.2,
+  skyLightColor: "#ffe6c2",
+  groundLightColor: "#7a6a3a",
+  skyLightIntensity: 2.2,
 };
 
 export const player = {
@@ -46,19 +53,22 @@ export const player = {
   rotationY: 0,
 };
 
-/** A person standing in the park. Change height/dialogue per person by writing them out in full instead. */
-function person(file: string, position: [number, number], rotationY = 0): SceneObject {
-  const name = file.replace(/\d+$/, "");
+/**
+ * A person standing in the park. `file` is their model in public/models (without .glb)
+ * and also picks their dialogue in dialogue/farewells.ts.
+ */
+function person(file: PersonId, position: [number, number], rotationY = 0, name?: string): SceneObject {
+  const fallback = file.replace(/\d+$/, "");
   return {
     id: file,
-    name: name.charAt(0).toUpperCase() + name.slice(1),
+    name: name ?? fallback.charAt(0).toUpperCase() + fallback.slice(1),
     model: `/models/${file}.glb`,
     position,
-    height: 1.1,
+    height: 1.32,
     rotationY,
     solid: true,
     radius: 0.4,
-    dialogue: "hello",
+    dialogue: file,
     turnToTalk: true,
   };
 }
@@ -98,7 +108,7 @@ export const objects: SceneObject[] = [
   tree([-20, -14], 3.0),
   tree([-21, -1.5], 3.2),
   tree([15.5, 1], 3.4),
-  tree([0, 7.5], 3.3),
+  tree([-4.5, 9.5], 3.3),
   tree([-10, 22.5], 3.8),
   tree([15.5, 9.5], 3.1),
   tree([-4.5, 15.5], 3.2),
@@ -121,7 +131,7 @@ export const objects: SceneObject[] = [
   tree([-14.5, -6], 3.4),
   tree([17.5, 21.5], 3.5),
 
-  // person(model file name, [x, z], turn in degrees)
+  // person(model file name, [x, z], turn in degrees, optional display name)
   person("adee", [-22, 18.5], -90),
   person("asyraf", [1.5, -7.5], 90),
   person("avi", [8, 6], 135),
@@ -144,6 +154,6 @@ export const objects: SceneObject[] = [
   person("roberta", [18.5, 17], 135),
   person("sofia", [2.5, -1], 0),
   person("syafiq", [-21.5, -11], -135),
-  person("wantze", [-22, 5], -90),
+  person("wantze", [-22, 5], -90, "Wan Tze"),
   person("xinle", [10.5, -0.5], 90),
 ];

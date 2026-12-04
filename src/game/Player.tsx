@@ -18,7 +18,7 @@ export function Player() {
 
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 0.05);
-    const { dialogue, setNearby } = useGame.getState();
+    const { dialogue, letterOpen, setNearby } = useGame.getState();
     let moving = false;
 
     if (dialogue) {
@@ -28,7 +28,7 @@ export function Player() {
         const a = angleTo(playerState.x, playerState.z, target.position[0], target.position[1]);
         playerState.rotY = turnTowards(playerState.rotY, a, dt * 10);
       }
-    } else {
+    } else if (!letterOpen) {
       const { x, z } = moveInput();
       const amount = Math.hypot(x, z);
       if (amount > 0.05) {

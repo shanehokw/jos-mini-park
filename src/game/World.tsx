@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { playerState } from "./state";
+import { world as worldConfig } from "../data/scene";
 
 /** Sunlight that follows the player, so shadows stay sharp however big the park is. */
 const SUN_OFFSET = new THREE.Vector3(6, 12, 6);
@@ -25,7 +26,8 @@ function Sun() {
   return (
     <directionalLight
       ref={light}
-      intensity={1.6}
+      color={worldConfig.sunColor}
+      intensity={worldConfig.sunIntensity}
       castShadow
       shadow-mapSize={[2048, 2048]}
       shadow-camera-left={-SHADOW_RANGE}
@@ -47,7 +49,7 @@ export function World() {
     <>
       <color attach="background" args={[world.skyColor]} />
       <fog attach="fog" args={[world.skyColor, 20, 40]} />
-      <hemisphereLight args={["#ffffff", "#6a8f4a", 3]} />
+      <hemisphereLight args={[world.skyLightColor, world.groundLightColor, world.skyLightIntensity]} />
       <Sun />
 
       {/* Ground */}
