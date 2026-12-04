@@ -1,9 +1,9 @@
 // Register every dialogue file here. The key is what scene.ts uses in `dialogue: "..."`.
-import frog from "./frog";
+import hello from "./hello";
 import signpost from "./signpost";
 
 export const dialogues = {
-  frog,
+  hello,
   signpost,
 };
 

@@ -31,7 +31,7 @@ export type SceneObject = {
 
 export const world = {
   /** Width and depth of the walkable park, in metres */
-  size: 24,
+  size: 48,
   groundColor: "#8fd16a",
   skyColor: "#bfe6ff",
 };
@@ -46,18 +46,30 @@ export const player = {
   rotationY: 0,
 };
 
-export const objects: SceneObject[] = [
-  {
-    id: "frog",
-    name: "Frog",
-    model: "/models/frog.glb",
-    position: [2.5, -1],
-    height: 0.8,
+/** A person standing in the park. Change height/dialogue per person by writing them out in full instead. */
+function person(file: string, position: [number, number], rotationY = 0): SceneObject {
+  const name = file.replace(/\d+$/, "");
+  return {
+    id: file,
+    name: name.charAt(0).toUpperCase() + name.slice(1),
+    model: `/models/${file}.glb`,
+    position,
+    height: 1.1,
+    rotationY,
     solid: true,
-    radius: 0.5,
-    dialogue: "frog",
+    radius: 0.4,
+    dialogue: "hello",
     turnToTalk: true,
-  },
+  };
+}
+
+/** A tree. Solid, not talkable. */
+function tree(position: [number, number], height = 3.2): SceneObject {
+  const [x, z] = position;
+  return { id: `tree_${x}_${z}`, name: "Tree", model: "/models/tree.glb", position, height, solid: true, radius: 0.5 };
+}
+
+export const objects: SceneObject[] = [
   {
     id: "signpost",
     name: "Signpost",
@@ -70,9 +82,68 @@ export const objects: SceneObject[] = [
     dialogue: "signpost",
     verb: "Read",
   },
-  { id: "tree1", name: "Tree", model: "/models/tree.glb", position: [-6, -5], height: 3.2, solid: true, radius: 0.5 },
-  { id: "tree2", name: "Tree", model: "/models/tree.glb", position: [5, -6], height: 3.6, solid: true, radius: 0.5 },
-  { id: "tree3", name: "Tree", model: "/models/tree.glb", position: [7, 2], height: 3, solid: true, radius: 0.5 },
-  { id: "tree4", name: "Tree", model: "/models/tree.glb", position: [-7, 4], height: 3.4, solid: true, radius: 0.5 },
-  { id: "tree5", name: "Tree", model: "/models/tree.glb", position: [0, -8], height: 3.2, solid: true, radius: 0.5 },
+
+  { id: "tree1", name: "Tree", model: "/models/tree.glb", position: [-12, -10], height: 3.2, solid: true, radius: 0.5 },
+  { id: "tree2", name: "Tree", model: "/models/tree.glb", position: [10, -12], height: 3.6, solid: true, radius: 0.5 },
+  { id: "tree3", name: "Tree", model: "/models/tree.glb", position: [14, 4], height: 3, solid: true, radius: 0.5 },
+  { id: "tree4", name: "Tree", model: "/models/tree.glb", position: [-14, 8], height: 3.4, solid: true, radius: 0.5 },
+  { id: "tree5", name: "Tree", model: "/models/tree.glb", position: [0, -16], height: 3.2, solid: true, radius: 0.5 },
+
+  // tree([x, z], height)
+  tree([19, -1.5], 3.3),
+  tree([13, -18.5], 3.1),
+  tree([-18.5, 14], 3.5),
+  tree([21, 7], 3.4),
+  tree([-15.5, -22], 3.3),
+  tree([-20, -14], 3.0),
+  tree([-21, -1.5], 3.2),
+  tree([15.5, 1], 3.4),
+  tree([0, 7.5], 3.3),
+  tree([-10, 22.5], 3.8),
+  tree([15.5, 9.5], 3.1),
+  tree([-4.5, 15.5], 3.2),
+  tree([21.5, -4.5], 2.9),
+  tree([6, 12.5], 3.1),
+  tree([-18.5, -7.5], 3.8),
+  tree([-11.5, -18], 2.9),
+  tree([13.5, -14.5], 3.4),
+  tree([-2.5, -14], 3.5),
+  tree([-17.5, -3.5], 3.0),
+  tree([13.5, -9], 3.7),
+  tree([-18.5, 3.5], 3.0),
+  tree([4.5, -6], 3.3),
+  tree([-14.5, -15.5], 3.7),
+  tree([20, -13.5], 3.8),
+  tree([-3.5, -18], 2.8),
+  tree([-12, 2.5], 3.7),
+  tree([5, -10], 3.7),
+  tree([-10.5, -2.5], 2.9),
+  tree([-14.5, -6], 3.4),
+  tree([17.5, 21.5], 3.5),
+
+  // person(model file name, [x, z], turn in degrees)
+  person("adee", [-22, 18.5], -90),
+  person("asyraf", [1.5, -7.5], 90),
+  person("avi", [8, 6], 135),
+  person("carol", [-11.5, -5.5], 90),
+  person("eva", [8.5, -19.5], 45),
+  person("geraldine", [-1.5, 18.5], 90),
+  person("hanie", [-16.5, 0.5], 135),
+  person("ira2", [3.5, 18], 135),
+  person("isobel", [-5.5, -7], 135),
+  person("izza", [-7.5, -15.5], -90),
+  person("izzat", [19, 2.5], 90),
+  person("kelvin", [16.5, -19.5], -90),
+  person("kevin", [-7.5, 1.5], 45),
+  person("marcus", [-11.5, 18], 0),
+  person("mark", [6, 0.5], 0),
+  person("martin", [8.5, 19.5], -45),
+  person("nick", [13, 16.5], -135),
+  person("rachel", [-18.5, 22], -90),
+  person("rashid", [6, -15.5], 0),
+  person("roberta", [18.5, 17], 135),
+  person("sofia", [2.5, -1], 0),
+  person("syafiq", [-21.5, -11], -135),
+  person("wantze", [-22, 5], -90),
+  person("xinle", [10.5, -0.5], 90),
 ];
